@@ -2,6 +2,7 @@ import { parse } from "./imports.mjs";
 import { geometry, draftInventory, project } from "./engine.mjs";
 import { compare } from "./compare.mjs";
 import { demo } from "./demo.mjs";
+import { guide } from "./guide.mjs";
 import { serializeProject, restoreProject, csvCell } from "./project.mjs";
 let sources = [],
   tab = "overview",
@@ -114,8 +115,10 @@ function render() {
     inventory: "Pipe inventory",
     compare: "Manual comparison",
     sources: "Sources & issues",
+    guide: "How it works",
   }[tab];
   let html = "";
+  if (tab === "guide") html = guide;
   if (tab === "overview") {
     html = `<div class="hero"><img src="assets/pipeline-hero.jpg" alt="Large steel pipeline elbows and pipe sections in a fabrication yard"><div class="hero-copy"><div class="hero-label">PRECISION IN EVERY TURN</div><h2>Omer will bend<br>your pipes</h2><p>Bring your alignment, pipe inventory, and bending plan into one clear engineering workspace.</p><div class="hero-tags"><span>Geometry you can trace</span><span>Files that stay yours</span></div></div></div><div class="stats">${[
       [sources.length, "Source files"],
@@ -262,6 +265,25 @@ function render() {
         )
         .join("")}</div></div>` + html;
   $("#content").innerHTML = html;
+  function updateExample() {
+    const angle = Number($("#example-angle").value),
+      rad = (angle * Math.PI) / 180;
+    const points = [
+      { id: "A", x: 0, y: 0 },
+      { id: "B", x: 100, y: 0 },
+      { id: "C", x: 100 + 100 * Math.cos(rad), y: 100 * Math.sin(rad) },
+    ];
+    const b = geometry(points).bends[0];
+    $("#example-value").textContent = angle + "°";
+    $("#example-svg").innerHTML =
+      `<path d="M60 150 L220 150 L${220 + 160 * Math.cos(rad)} ${150 - 120 * Math.sin(rad)}" fill="none" stroke="#078f84" stroke-width="5" stroke-linecap="round"/><circle cx="220" cy="150" r="7" fill="#102c3c"/><text x="50" y="175">A</text><text x="210" y="175">B</text><text x="${230 + 160 * Math.cos(rad)}" y="${150 - 120 * Math.sin(rad)}">C</text>`;
+    $("#example-result").textContent =
+      `Calculated turn: ${b.angle.toFixed(2)}° · ${b.direction}`;
+  }
+  if ($("#example-angle")) {
+    $("#example-angle").oninput = updateExample;
+    updateExample();
+  }
   document.querySelectorAll("[data-inspect]").forEach(
     (b) =>
       (b.onclick = () => {

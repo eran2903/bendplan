@@ -663,3 +663,29 @@ dd {
     grid-template-columns: 100px 1fr;
   }
 }
+.guide-lead {
+  padding: 36px 0 10px;
+  max-width: 760px;
+}
+.guide-lead h2 {
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  margin: 12px 0;
+}
+.guide-lead p {
+  font-size: 17px;
+  color: #607686;
+}
+#example-angle {
+  flex: 1;
+  accent-color: #078f84;
+}
+#example-svg {
+  height: 280px;
+  margin-top: 20px;
+}
+#example-result {
+  font-weight: 650;
+  color: #087e73;
+}

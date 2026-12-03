@@ -149,6 +149,7 @@ export function parse(name, bytes, role = detect(name)) {
       header: 1,
       defval: null,
       blankrows: true,
+      range: 0,
     });
     if (role === "manual" || role === "stringing") {
       const header = data.find(

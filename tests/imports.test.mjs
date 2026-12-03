@@ -125,3 +125,28 @@ test("CSV output quotes fields and neutralizes formula injection", () => {
   assert.equal(csvCell("  @cmd"), '"\'  @cmd"');
   assert.equal(csvCell(-1.5), '"-1.5"');
 });
+
+test("source row numbers survive leading empty workbook rows", () => {
+  const header = [
+    "Int. Numb.",
+    "CS",
+    "WALL",
+    "Diameter",
+    "PIPE NUMBER",
+    null,
+    null,
+    "PIPE LENGTH",
+  ];
+  const data = [
+    [],
+    [],
+    [],
+    [],
+    [],
+    header,
+    ["500B", "A1", 20, 914, "ABC-1", null, null, 12],
+  ];
+  const r = parse("bending.xlsx", workbook(data), "manual");
+  assert.equal(r.rows[0].row, 7);
+  assert.equal(r.rows[0].source, "bending.xlsx:Plan!7");
+});

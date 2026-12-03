@@ -36,8 +36,8 @@ Sounding and boring sheets are indexed as supporting records, not interpreted en
 - Horizontal vertex deflection: signed `atan2(cross(incoming,outgoing), dot(incoming,outgoing))`. Positive is left looking in increasing IP order. Stations are cumulative **planar** lengths from the first IP, not project chainage.
 - Ground samples are projected to the nearest polyline segment and displayed if within 20 m. They are ground samples, not an approved pipe profile. No inference from IP zero elevations.
 - Inventory cumulative length excludes cuts, weld allowances and tie-ins. Missing lengths propagate unknown distances.
-- Comparison uses unique serial pipe IDs matching `J` followed by digits. PUP/HOT BEND and ambiguous IDs remain unmatched. Missing values never pass.
-- The angle comparison uses only explicit `IPE-12 HBL11.0°`-style notes. An IP note may describe an angle distributed over several pipes. It is **not** pipe-level validation.
+- Comparison uses unique serial pipe IDs (any consistent identifier, excluding generic PUP/HOT BEND/COLD BEND/PIPE labels). PUP/HOT BEND and ambiguous IDs remain unmatched. Missing values never pass.
+- The angle comparison uses only explicit `IPE-12 HBL11.0°`-style notes. IP identifiers can use other section prefixes (for example IPA or IPF). An IP note may describe an angle distributed over several pipes. It is **not** pipe-level validation.
 - No independent predictions of bend-center locations, vertical angles, total compound bends, or rotations are available. The reference values are displayed only and never fed into the geometry engine. Construction readiness is always false.
 
 To produce a fabrication schedule, the next stage needs an approved 3D pipe profile, project station mapping, finite-radius bend geometry, bend/end/weld rules, utility clearance requirements, pipe-cut/tie-in rules, and a confirmed rotation convention, followed by engineer validation.

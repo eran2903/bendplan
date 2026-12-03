@@ -114,3 +114,47 @@ test("tolerance boundary and negative tolerance validation", () => {
     /nonnegative/,
   );
 });
+
+test("geometry transfers across translation, rotation, scale and different identifiers", () => {
+  const points = [
+    point("IPF-1", 0, 0),
+    point("IPF-2", 80, 0),
+    point("IPF-3", 140, 40),
+  ];
+  const original = geometry(points);
+  const t = 0.7;
+  const transformed = geometry(
+    points.map((p) => ({
+      ...p,
+      x: 500000 + 3 * (p.x * Math.cos(t) - p.y * Math.sin(t)),
+      y: 300000 + 3 * (p.x * Math.sin(t) + p.y * Math.cos(t)),
+    })),
+  );
+  assert.ok(
+    Math.abs(transformed.bends[0].angle - original.bends[0].angle) < 1e-8,
+  );
+  assert.equal(transformed.bends[0].direction, original.bends[0].direction);
+  assert.ok(
+    Math.abs(
+      transformed.route.at(-1).station - 3 * original.route.at(-1).station,
+    ) < 1e-7,
+  );
+});
+test("a new route changes results without consulting a reference", () => {
+  const points = [point("A", 0, 0), point("B", 100, 0), point("C", 200, 0)];
+  assert.equal(geometry(points).bends[0].angle, 0);
+  points[2].y = 100;
+  assert.equal(geometry(points).bends[0].angle, 45);
+});
+test("new serial prefixes and IP sections compare without project-specific IDs", () => {
+  const g = geometry([
+    point("IPA-1", 0, 0),
+    point("IPA-2", 10, 0),
+    point("IPA-3", 10, 10),
+  ]);
+  const r = compare([{ pipe: "XYZ-777", length: 12 }], g.bends, [
+    { pipe: "XYZ-777", length: 12, notes: "IPA-02 HBL90.0°" },
+  ]);
+  assert.equal(r.summary.lengths.match, 1);
+  assert.equal(r.summary.turns.match, 1);
+});

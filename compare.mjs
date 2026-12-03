@@ -20,7 +20,10 @@ export function compare(
   const lengths = manual.map((r) => {
     const found = counts.get(r.pipe) || [];
     const identifiable =
-      /^J\d+$/.test(r.pipe) && found.length === 1 && refs.get(r.pipe) === 1;
+      Boolean(r.pipe) &&
+      !/^(PUP|HOT BEND|COLD BEND|PIPE)$/i.test(r.pipe) &&
+      found.length === 1 &&
+      refs.get(r.pipe) === 1;
     const p = identifiable ? found[0] : null;
     const delta =
       p?.length != null && r.length != null ? p.length - r.length : null;
@@ -48,10 +51,14 @@ export function compare(
   for (const r of manual) {
     // Notes explicitly label the design IP. Do not assume all subsequent pipes belong to it.
     for (const m of r.notes.matchAll(
-      /IPE[- ](\d+)\s+(HBL|HBR)\s*([\d.]+)°/gi,
+      /\b(IP[A-Z]*[- ]\d+)\s+(HBL|HBR)\s*(\d+(?:\.\d+)?)°/gi,
     )) {
-      const id = `IPE-${String(Number(m[1])).padStart(2, "0")}`,
-        b = bends.find((p) => p.id === id);
+      const normalize = (id) => id.toUpperCase().replace(/[- ]0*(\d+)$/, "-$1");
+      const candidates = bends.filter(
+        (p) => normalize(p.id) === normalize(m[1]),
+      );
+      const b = candidates.length === 1 ? candidates[0] : null;
+      const id = b?.id ?? m[1].toUpperCase();
       const reference = Number(m[3]),
         delta = b ? b.angle - reference : null;
       turns.push({
