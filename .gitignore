@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*benchmark*.json
+*.xlsx
+*.dwg
+*.csv

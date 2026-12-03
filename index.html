@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Local pipeline geometry review and manual bending plan comparison."
+    />
+    <title>Bendplan · Pipeline review</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="./"><span class="mark">⌁</span> bendplan</a>
+      <div class="eyebrow">ENGINEERING WORKSPACE</div>
+      <nav>
+        <button data-tab="overview" class="active">Overview</button
+        ><button data-tab="geometry">Alignment & survey</button
+        ><button data-tab="inventory">Pipe inventory</button
+        ><button data-tab="compare">Manual comparison</button
+        ><button data-tab="sources">Sources & issues</button>
+      </nav>
+      <div class="aside-bottom">
+        <span class="local">● Browser-local processing</span>
+        <p>Files stay on this device.<br />No AI. No uploads to a server.</p>
+        <small>Pilot · Geometry review only</small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">PIPELINE / BENDING PLAN</div>
+          <h1 id="heading">Project overview</h1>
+        </div>
+        <div class="actions">
+          <button id="demo">Load demo</button
+          ><button id="save-project">Save project</button
+          ><button id="open-project">Open project</button
+          ><input id="project-file" type="file" accept=".json" hidden /><button
+            id="export"
+          >
+            Export comparison CSV</button
+          ><button class="primary" id="import">Import files</button>
+        </div>
+      </header>
+      <div class="banner">
+        DRAFT REVIEW
+        <span
+          >Pipe-level bending instructions are blocked until an approved
+          profile, station mapping, and construction rules are supplied.</span
+        >
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section id="content"></section>
+      <footer>
+        Deterministic calculations · Source-linked comparisons · No construction
+        approval implied
+      </footer>
+    </main>
+    <dialog id="import-dialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2>Add project sources</h2>
+      <p>
+        Select the original Excel and CSV files. The bending workbook is used
+        only as a comparison reference.
+      </p>
+      <label
+        >File role
+        <select id="role">
+          <option value="auto">Detect from filename</option>
+          <option value="ip">Alignment IPs (CSV)</option>
+          <option value="ground">Ground survey (CSV)</option>
+          <option value="utilities">Utilities (CSV)</option>
+          <option value="sections">Section coordinates (CSV)</option>
+          <option value="stringing">Stringing inventory (XLSX)</option>
+          <option value="manual">Manual bending reference (XLSX)</option>
+          <option value="sounding">Sounding source (XLSX)</option>
+          <option value="borings">Borings source (XLSX)</option>
+          <option value="drawing">DWG reference (not decoded)</option>
+        </select></label
+      ><label class="drop"
+        >Drop files here, or choose from your device<input
+          id="files"
+          type="file"
+          multiple
+          accept=".xlsx,.csv,.dwg"
+      /></label>
+      <p class="muted">
+        A new file replaces the same filename. Clear the workspace before
+        switching projects. Refreshing clears all imported data.
+      </p>
+      <button id="clear">Clear workspace</button>
+      <div id="import-status" role="status"></div>
+    </dialog>
+    <dialog id="evidence-dialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close evidence">×</button>
+      </form>
+      <div class="eyebrow">TRACEABLE EVIDENCE</div>
+      <h2 id="evidence-title"></h2>
+      <div id="evidence-body"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
